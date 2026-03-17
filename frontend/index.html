@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decentralized Icon Marketplace</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 24px;
+        background: #f8fafc;
+        color: #1f2937;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      input {
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 6px;
+        margin-bottom: 10px;
+      }
+      button {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+      .icon-item {
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px;
+        margin-top: 10px;
+      }
+      img {
+        max-width: 80px;
+        max-height: 80px;
+        border-radius: 8px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 700px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+      #status {
+        margin-top: 10px;
+        color: #0f766e;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Decentralized Icon Marketplace</h1>
+    <div class="card">
+      <button id="connectBtn">เชื่อมต่อ wallet</button>
+      <p id="wallet">ยังไม่ได้เชื่อมต่อ</p>
+      <p id="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>เพิ่มไอคอนขาย</h2>
+      <label>ชื่อไอคอน</label>
+      <input id="iconName" type="text" placeholder="เช่น Rocket Icon" />
+      <label>ราคา (ETH)</label>
+      <input id="iconPrice" type="number" min="0" step="0.0001" placeholder="0.01" />
+      <label>Icon URL</label>
+      <input id="iconUrl" type="text" placeholder="https://..." />
+      <button id="addIconBtn">เพิ่มไอคอน</button>
+    </div>
+
+    <div class="card">
+      <h2>รายการไอคอน</h2>
+      <button id="refreshBtn">รีเฟรชรายการ</button>
+      <div id="iconList"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+    <script src="./contractConfig.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
